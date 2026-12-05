@@ -1,3 +1,4 @@
+---
 name: sakura-install-test
 
 on:
@@ -32,8 +33,16 @@ jobs:
           disable-animations: true
           script: |
             set -x
-            curl -L -o sakura.zip "https://s-06.filesincloud.com/storage/24/713/792/713792/split/626451/SAKURA%20SchoolSimulator.zip?s=9ut5GDlilRFejVW6UXJLGw&e=1796541569&lang=en&apk_id=530126&file_id=3548178&split_id=626451&premium_speed=0"
+            UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+            PAGE=$(curl -sL -A "$UA" "https://apk.cafe/download?split=626451/3548178/sakura-school-simulator")
+            GO=$(printf '%s' "$PAGE" | grep -o '/go/?file_id=3548178&split_id=626451&b=[^" ]*' | head -1)
+            if [ -z "$GO" ]; then echo "FRESH LINK NOT FOUND on apk.cafe page"; echo "$PAGE" | head -c 1000; exit 1; fi
+            curl -L -A "$UA" -o sakura.zip "https://apk.cafe$GO"
             ls -lh sakura.zip
+            file sakura.zip
+            SIZE=$(stat -c%s sakura.zip)
+            echo "sakura.zip size=$SIZE"
+            if [ "$SIZE" -lt 300000000 ]; then echo "DOWNLOAD TOO SMALL: $SIZE bytes, not the real 347 MB XAPK"; head -c 500 sakura.zip; exit 1; fi
             unzip -o sakura.zip -d apks
             ls -lh apks/
             adb install-multiple apks/SAKURA_SchoolSimulator-1.048.24.apk apks/UnityDataAssetPack.apk apks/config.arm64_v8a.apk > install-result.txt 2>&1; echo "install exit=$?" >> install-result.txt
@@ -62,3 +71,4 @@ jobs:
             top-activity.txt
             gameplay.png
             clip.mp4
+---
