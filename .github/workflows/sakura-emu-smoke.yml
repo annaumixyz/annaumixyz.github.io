@@ -54,10 +54,18 @@ jobs:
         run: |
           export ANDROID_HOME="$HOME/Android/Sdk"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-          echo no | avdmanager create avd -n sakura-test -k "system-images;android-30;google_apis;x86_64" --device "pixel" --force
+          sdkmanager --list_installed | grep -i "system-images" || echo "NO_SYSTEM_IMAGE_INSTALLED"
+          avdmanager list device | head -40 || true
+          # v1 failed: --device "pixel" is not a valid device id, so avdmanager
+          # created no AVD dir and the printf to config.ini died. Omit --device
+          # (avdmanager picks a valid default) and verify the AVD dir exists.
+          echo no | avdmanager create avd -n sakura-test -k "system-images;android-30;google_apis;x86_64" --force
+          echo "avdmanager exit=$?"
+          ls -la "$HOME/.android/avd/" || echo "NO_AVD_DIR_AT_ALL"
           AVD_DIR="$HOME/.android/avd/sakura-test.avd"
+          test -d "$AVD_DIR" || { echo "AVD_DIR_MISSING $AVD_DIR"; exit 1; }
           printf 'hw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=2048M\nhw.gpu.mode=swiftshader_indirect\nhw.keyboard=yes\n' >> "$AVD_DIR/config.ini"
-          cat "$AVD_DIR/config.ini" | grep -E 'hw.ramSize|hw.cpu.ncore|disk.dataPartition|hw.gpu.mode'
+          cat "$AVD_DIR/config.ini" | grep -E 'hw.ramSize|hw.cpu.ncore|disk.dataPartition|hw.gpu.mode' || true
 
       - name: 5. Boot emulator and wait
         run: |
