@@ -51,11 +51,28 @@ jobs:
             adb shell pm list packages | grep garud > installed.txt || true
             cat installed.txt
             adb shell monkey -p jp.garud.ssimulator -c android.intent.category.LAUNCHER 1
+            sleep 10
+            adb shell am start -n jp.garud.ssimulator/com.unity3d.player.UnityPlayerActivity || true
+            adb shell pidof jp.garud.ssimulator > pid-10s.txt || echo "no pid at 10s" > pid-10s.txt
+            cat pid-10s.txt
+            adb shell screencap -p /sdcard/shot-30s.png
+            adb pull /sdcard/shot-30s.png shot-30s.png
             sleep 60
+            adb shell pidof jp.garud.ssimulator > pid-70s.txt || echo "no pid at 70s" > pid-70s.txt
+            cat pid-70s.txt
+            adb shell dumpsys window windows | grep -i -E "mCurrentFocus|mFocusedApp" > focus-70s.txt || true
+            cat focus-70s.txt
+            adb shell screencap -p /sdcard/shot-70s.png
+            adb pull /sdcard/shot-70s.png shot-70s.png
+            sleep 60
+            adb shell pidof jp.garud.ssimulator > pid-130s.txt || echo "no pid at 130s" > pid-130s.txt
+            cat pid-130s.txt
             adb shell dumpsys activity activities | grep -i -A2 -B2 sakura > top-activity.txt || true
             cat top-activity.txt
             adb shell screencap -p /sdcard/gameplay.png
             adb pull /sdcard/gameplay.png gameplay.png
+            adb logcat -d -b all 2>/dev/null | grep -i -E "garud|unity|il2cpp|houdini|FATAL|AndroidRuntime|crash" | head -120 > logcat.txt || true
+            wc -l logcat.txt
             adb shell screenrecord --time-limit 30 /sdcard/clip.mp4 &
             sleep 33
             adb pull /sdcard/clip.mp4 clip.mp4 || true
@@ -69,7 +86,13 @@ jobs:
           path: |
             install-result.txt
             installed.txt
+            pid-10s.txt
+            pid-70s.txt
+            pid-130s.txt
+            focus-70s.txt
             top-activity.txt
+            logcat.txt
+            shot-30s.png
+            shot-70s.png
             gameplay.png
             clip.mp4
----
