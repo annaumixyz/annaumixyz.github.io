@@ -1,0 +1,39 @@
+---
+name: waydroid-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Probe ARM runner for Waydroid prerequisites
+        run: |
+          set -x
+          echo "=== machine ==="
+          uname -a
+          uname -m
+          nproc
+          free -h
+          df -h /
+          echo "=== binder / ashmem devices ==="
+          ls -la /dev/kvm /dev/binder* /dev/ashmem 2>&1 || true
+          echo "=== binder / ashmem modules ==="
+          ls /sys/module/binder_linux /sys/module/ashmem_linux 2>&1 || true
+          ls /usr/lib/modules/$(uname -r)/kernel/drivers/android/ 2>&1 || true
+          find /usr/lib/modules/$(uname -r) -name "*binder*" -o -name "*ashmem*" 2>/dev/null || true
+          echo "=== try loading modules ==="
+          sudo modprobe binder_linux 2>&1 || echo "MODPROBE BINDER FAILED"
+          sudo modprobe ashmem_linux 2>&1 || echo "MODPROBE ASHMEM FAILED"
+          ls -la /dev/binder* /dev/ashmem 2>&1 || true
+          echo "=== kernel config ==="
+          grep -E "ANDROID_BINDER_IPC|ASHMEM" /boot/config-$(uname -r) 2>/dev/null || zcat /proc/config.gz 2>/dev/null | grep -E "BINDER|ASHMEM" || echo "NO KERNEL CONFIG READABLE"
+          echo "=== systemd / lxc / waydroid ==="
+          ps -p 1 -o comm=
+          systemctl --version 2>&1 | head -1 || true
+          which lxc-start waydroid python3 pip3 2>&1 || true
+          echo "=== apt: modules-extra available? ==="
+          apt-cache policy linux-modules-extra-$(uname -r) 2>&1 | head -5 || true
+          echo "=== DONE ==="
+---
