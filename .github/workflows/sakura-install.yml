@@ -33,18 +33,19 @@ jobs:
           disable-animations: true
           script: |
             set -x
-            UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-            PAGE=$(curl -sL -A "$UA" "https://apk.cafe/download?split=626451/3548178/sakura-school-simulator")
-            GO=$(printf '%s' "$PAGE" | grep -o '/go/?file_id=3548178&split_id=626451&b=[^" ]*' | head -1)
-            if [ -z "$GO" ]; then echo "FRESH LINK NOT FOUND on apk.cafe page"; echo "$PAGE" | head -c 1000; exit 1; fi
-            curl -L -A "$UA" -o sakura.zip "https://apk.cafe$GO"
-            ls -lh sakura.zip
-            file sakura.zip
-            SIZE=$(stat -c%s sakura.zip)
-            echo "sakura.zip size=$SIZE"
-            if [ "$SIZE" -lt 300000000 ]; then echo "DOWNLOAD TOO SMALL: $SIZE bytes, not the real 347 MB XAPK"; head -c 500 sakura.zip; exit 1; fi
-            unzip -o sakura.zip -d apks
+            mkdir -p apks
+            curl -L -o apks/SAKURA_SchoolSimulator-1.048.24.apk "https://muse.ai/files/1356752737522792/1713418677124398/ntroxtne88dlj1ih7lnkp40m/SAKURA_SchoolSimulator-1.048.24.apk"
+            curl -L -o apks/config.arm64_v8a.apk "https://muse.ai/files/1356752737522792/1142777648507034/qhfqgv104gh6jox2hozu2alk/config.arm64_v8a.apk"
+            curl -L -o UnityDataAssetPack.apk.part-00 "https://muse.ai/files/1356752737522792/1149849294111963/vbvx4m9kjqtxnikn065rv9x0/UnityDataAssetPack.apk.part-00"
+            curl -L -o UnityDataAssetPack.apk.part-01 "https://muse.ai/files/1356752737522792/4152773738350450/0s57fougf66rfgwwkkheer9v/UnityDataAssetPack.apk.part-01"
+            curl -L -o UnityDataAssetPack.apk.part-02 "https://muse.ai/files/1356752737522792/29606138895664684/dzusyofck35a0ir8vfb4g19a/UnityDataAssetPack.apk.part-02"
+            curl -L -o UnityDataAssetPack.apk.part-03 "https://muse.ai/files/1356752737522792/1487306036911584/audnqv4iyqbyaeh3pcn5b08q/UnityDataAssetPack.apk.part-03"
+            ls -lh apks/ UnityDataAssetPack.apk.part-*
+            cat UnityDataAssetPack.apk.part-00 UnityDataAssetPack.apk.part-01 UnityDataAssetPack.apk.part-02 UnityDataAssetPack.apk.part-03 > apks/UnityDataAssetPack.apk
             ls -lh apks/
+            echo "8ad599efb568f09174e379349cbcf2fa5f3b76ea5631bddabf244dd0505d53ff  apks/SAKURA_SchoolSimulator-1.048.24.apk" | sha256sum -c -
+            echo "61875cbd36d57e4561ca294ab558e4805c2021cac3f827c78858d13c3a252ad9  apks/config.arm64_v8a.apk" | sha256sum -c -
+            echo "2a5c3f362c2ff9e4d1cf3aebfcc4d4e7fd32c421d5ec69311339557e3a51e655  apks/UnityDataAssetPack.apk" | sha256sum -c -
             adb install-multiple apks/SAKURA_SchoolSimulator-1.048.24.apk apks/UnityDataAssetPack.apk apks/config.arm64_v8a.apk > install-result.txt 2>&1; echo "install exit=$?" >> install-result.txt
             cat install-result.txt
             adb shell pm list packages | grep garud > installed.txt || true
@@ -71,4 +72,3 @@ jobs:
             top-activity.txt
             gameplay.png
             clip.mp4
----
