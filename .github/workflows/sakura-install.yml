@@ -1,0 +1,64 @@
+name: sakura-install-test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  install-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Enable KVM group perms
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Boot emulator, install Sakura, launch + record
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          force-avd-creation: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          script: |
+            set -x
+            curl -L -o sakura.zip "https://s-06.filesincloud.com/storage/24/713/792/713792/split/626451/SAKURA%20SchoolSimulator.zip?s=9ut5GDlilRFejVW6UXJLGw&e=1796541569&lang=en&apk_id=530126&file_id=3548178&split_id=626451&premium_speed=0"
+            ls -lh sakura.zip
+            unzip -o sakura.zip -d apks
+            ls -lh apks/
+            adb install-multiple apks/SAKURA_SchoolSimulator-1.048.24.apk apks/UnityDataAssetPack.apk apks/config.arm64_v8a.apk > install-result.txt 2>&1; echo "install exit=$?" >> install-result.txt
+            cat install-result.txt
+            adb shell pm list packages | grep garud > installed.txt || true
+            cat installed.txt
+            adb shell monkey -p jp.garud.ssimulator -c android.intent.category.LAUNCHER 1
+            sleep 60
+            adb shell dumpsys activity activities | grep -i -A2 -B2 sakura > top-activity.txt || true
+            cat top-activity.txt
+            adb shell screencap -p /sdcard/gameplay.png
+            adb pull /sdcard/gameplay.png gameplay.png
+            adb shell screenrecord --time-limit 30 /sdcard/clip.mp4 &
+            sleep 33
+            adb pull /sdcard/clip.mp4 clip.mp4 || true
+            ls -lh
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sakura-install-evidence
+          path: |
+            install-result.txt
+            installed.txt
+            top-activity.txt
+            gameplay.png
+            clip.mp4
