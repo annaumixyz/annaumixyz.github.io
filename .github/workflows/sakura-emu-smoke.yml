@@ -55,7 +55,13 @@ jobs:
           export ANDROID_HOME="$HOME/Android/Sdk"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           sdkmanager --list_installed | grep -i "system-images" || echo "NO_SYSTEM_IMAGE_INSTALLED"
-          avdmanager list device | head -40 || true
+          # v2 failed HERE: `avdmanager list device | head -40` — head closes the
+          # pipe after 40 lines, avdmanager dies with SIGPIPE (141), and with
+          # GitHub's `pipefail` the step dies before `create avd` ever runs.
+          # Never pipe avdmanager output into head. Write to a file instead.
+          set +o pipefail
+          avdmanager list device > /tmp/avd-devices.txt 2>&1 || true
+          head -20 /tmp/avd-devices.txt || true
           # v1 failed: --device "pixel" is not a valid device id, so avdmanager
           # created no AVD dir and the printf to config.ini died. Omit --device
           # (avdmanager picks a valid default) and verify the AVD dir exists.
