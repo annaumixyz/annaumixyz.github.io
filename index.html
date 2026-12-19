@@ -1,133 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>annaumixyz - Portfolio</title>
-<meta name="description" content="Portfolio of annaumixyz. Web3, bug bounty, and prelaunch security review for crypto and web teams." />
-<link rel="icon" type="image/jpeg" href="assets/avatar.jpg" />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter+Tight:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="Web3 builder and bug bounty hunter. Prelaunch security review for crypto and web teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-
-  body{font-family:"Inter Tight",Arial,sans-serif;background:#ffffff;color:#000000;margin:0;line-height:1.5}
-  .page{max-width:760px;margin:0 auto;padding:24px 20px 48px}
-  h1{font-family:"Bebas Neue",Arial,sans-serif;font-size:44px;letter-spacing:.02em;font-weight:400;margin:0 0 4px}
-  h2{font-family:"DM Serif Display",Georgia,serif;font-size:28px;font-weight:400;margin:32px 0 8px}
-  h3{font-size:19px;margin:20px 0 4px}
-  p{margin:8px 0}
-  a{color:#0000ee}
-  a:visited{color:#551a8b}
-  hr{border:0;border-top:1px solid #000;margin:24px 0}
-  .nav{margin:12px 0;font-family:"JetBrains Mono",monospace;font-size:14px}
-  .nav a{margin-right:14px}
-  table{border-collapse:collapse;width:100%;margin:12px 0}
-  th,td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
-  th{background:#eeeeee}
-  ul{margin:8px 0 8px 24px;padding:0}
-  li{margin:4px 0}
-  .small{font-family:"JetBrains Mono",monospace;font-size:13px;color:#333333}
-  img.photo{float:right;width:150px;height:150px;object-fit:cover;border:1px solid #000;margin:0 0 12px 16px}
-  @media(max-width:600px){img.photo{float:none;display:block;margin:0 0 12px}}
+  :root{--ink:#111;--paper:#fafaf7;--line:#111;--muted:#555;--accent:#0b4fd8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter Tight",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:10}
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px;flex-wrap:wrap}
+  .logo{font-family:"Bebas Neue",Arial,sans-serif;font-size:30px;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+  nav{font-family:"JetBrains Mono",monospace;font-size:13px;display:flex;gap:20px;flex-wrap:wrap}
+  nav a{color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:.08em}
+  nav a:hover{text-decoration:underline}
+  .hero{padding:72px 0 56px;border-bottom:2px solid var(--line)}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:18px}
+  .kicker::before{content:"■ ";font-size:10px}
+  h1{font-family:"Bebas Neue",Arial,sans-serif;font-weight:400;font-size:clamp(56px,10vw,118px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+  h1 .serif{font-family:"DM Serif Display",Georgia,serif;text-transform:none;letter-spacing:0}
+  .lede{max-width:640px;font-size:20px;margin-top:24px}
+  .hero-grid{display:block}
+  .hero img{width:220px;height:220px;object-fit:cover;border:2px solid var(--line);display:block}
+  .cta-row{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border:2px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--ink);background:var(--paper)}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn:hover{text-decoration:underline}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:28px}
+  .sec-num{font-family:"JetBrains Mono",monospace;font-size:13px}
+  h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05}
+  h3{font-size:21px;font-weight:700;margin-bottom:8px}
+  p{max-width:720px;margin-bottom:14px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:2px solid var(--line)}
+  .card{padding:28px;border-right:1px solid var(--line)}
+  .card:last-child{border-right:none}
+  .card .tag{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+  @media(max-width:820px){.card{border-right:none;border-bottom:1px solid var(--line)}.card:last-child{border-bottom:none}.hero-grid{grid-template-columns:1fr}.hero img{width:160px;height:160px}}
+  ul.plain{list-style:none;max-width:720px}
+  ul.plain li{padding:12px 0;border-bottom:1px solid #ccc;display:flex;gap:14px}
+  ul.plain li::before{content:"→";font-family:"JetBrains Mono",monospace}
+  table{border-collapse:collapse;width:100%;border:2px solid var(--line);background:#fff}
+  th,td{border:1px solid var(--line);padding:16px;text-align:left;vertical-align:top}
+  th{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;background:var(--ink);color:var(--paper)}
+  .price{font-family:"DM Serif Display",Georgia,serif;font-size:30px;white-space:nowrap}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:8px}
+  .step .n{font-family:"Bebas Neue",Arial,sans-serif;font-size:44px;line-height:1}
+  .step p{font-size:15px;color:var(--muted)}
+  .contact-big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(26px,4.5vw,44px);line-height:1.2}
+  footer{padding:28px 0 44px;font-family:"JetBrains Mono",monospace;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="page">
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">annaumixyz</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<img class="photo" src="assets/avatar.jpg" alt="annaumixyz" />
-<h1>annaumixyz</h1>
-<p>Web3 builder and bug bounty hunter. I build web tools and automation, hunt security bugs in live products, and review contracts, mint flows, and websites before launch.</p>
-<p class="nav">
-  <a href="#about">About</a>
-  <a href="#work">Work</a>
-  <a href="#services">Services</a>
-  <a href="#contact">Contact</a>
-</p>
-<hr />
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Web3 builder — Bug bounty hunter</p>
+        <h1>Security review<br><span class="serif">before you launch.</span></h1>
+        <p class="lede">I build web tools and automation, hunt security bugs in live products, and review contracts, mint flows, and websites before launch.</p>
+        <div class="cta-row">
+          <a class="btn solid" href="#services">See services</a>
+          <a class="btn" href="mailto:annaumixyz@gmail.com">Book a review</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<h2 id="about">About</h2>
-<p>I work on Web3 products, web applications, and automation. My security work is manual: I test authorization, access control, and business logic the way an attacker would, and every finding I report comes with a working proof of concept. Findings are reported privately to the owner.</p>
-<p>Things I do:</p>
-<ul>
-  <li>Bug bounty research on web apps, APIs, and Web3 products</li>
-  <li>Prelaunch security review for crypto and web teams</li>
-  <li>Web tools, dashboards, and automation scripts</li>
-  <li>CI security pipelines: static analysis, secret scanning, dependency audit</li>
-</ul>
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+    <p>I work on Web3 products, web applications, and automation. My security work is manual: I test authorization, access control, and business logic the way an attacker would, and every finding I report comes with a working proof of concept. Findings are reported privately to the owner.</p>
+    <ul class="plain">
+      <li>Bug bounty research on web apps, APIs, and Web3 products</li>
+      <li>Prelaunch security review for crypto and web teams</li>
+      <li>Web tools, dashboards, and automation scripts</li>
+      <li>CI security pipelines: static analysis, secret scanning, dependency audit</li>
+    </ul>
+  </section>
 
-<h2 id="work">Work</h2>
-<h3>Prelaunch Security Review</h3>
-<p>Independent review before a token or NFT launch: contract, mint flow, and site, with a written report and verified fixes. See <a href="#services">services</a>.</p>
-<h3>Bug Bounty Research</h3>
-<p>Ongoing research on public bug bounty programs and direct vendor programs, focused on access control and authorization flaws.</p>
-<h3>Web Tools and Automation</h3>
-<p>Small web applications, content and monitoring pipelines, and scheduled automation running on servers.</p>
-<p>Code: <a href="https://github.com/annaumixyz">github.com/annaumixyz</a></p>
+  <section id="work" class="reveal">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Work</h2></div>
+    <div class="cards">
+      <div class="card">
+        <p class="tag">Security</p>
+        <h3>Prelaunch Security Review</h3>
+        <p>Independent review before a token or NFT launch: contract, mint flow, and site, with a written report and verified fixes. See <a href="#services">services</a>.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Research</p>
+        <h3>Bug Bounty Research</h3>
+        <p>Ongoing research on public bug bounty programs and direct vendor programs, focused on access control and authorization flaws.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Building</p>
+        <h3>Web Tools and Automation</h3>
+        <p>Small web applications, content and monitoring pipelines, and scheduled automation running on servers.</p>
+        <p>Code: <a href="https://github.com/annaumixyz">github.com/annaumixyz</a></p>
+      </div>
+    </div>
+  </section>
 
-<h2 id="services">Services</h2>
-<p>Prelaunch security review for crypto and web teams. Your mint goes live once. If the contract lets someone bypass the allowlist, mint past supply, drain the treasury, or replay a signature, the loss is the entire raise, gone in one transaction.</p>
-<p>Every package ends with a written report, fixes verified by re-test, and a CI security pipeline installed in your repository.</p>
+  <section id="services" class="reveal">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Services</h2></div>
+    <p>Prelaunch security review for crypto and web teams. Your mint goes live once. If the contract lets someone mint for free, drain the pool, or freeze the sale, that is the launch. I review the contract, the mint flow, and the site before you open, and I report what I find privately, with proof.</p>
+    <table>
+      <tr><th>Package</th><th>Price</th><th>What you get</th></tr>
+      <tr>
+        <td><strong>Baseline review</strong></td>
+        <td class="price">$1,500</td>
+        <td>One contract or one site. Manual review of access control, mint and payment logic, and the public site. Written report with proof of concept for each finding, plus one fix-verification pass.</td>
+      </tr>
+      <tr>
+        <td><strong>Prelaunch engagement</strong></td>
+        <td class="price">$4,000</td>
+        <td>Contract, mint flow, and site together, reviewed as one system. Everything in Baseline, plus launch-day standby while the sale opens. Or 1.6% of the raise, whichever we agree in writing first.</td>
+      </tr>
+      <tr>
+        <td><strong>Full coverage</strong></td>
+        <td class="price">$9,000</td>
+        <td>Everything in Prelaunch, plus the backend and admin surface behind the launch, a second review round after fixes, and a final sign-off note you can show partners.</td>
+      </tr>
+    </table>
+    <div class="steps" style="margin-top:36px">
+      <div class="step"><p class="n">Day 0</p><h3>Scope</h3><p>We agree the exact contracts, pages, and flows in writing. NDA available.</p></div>
+      <div class="step"><p class="n">Day 1-3</p><h3>Attack</h3><p>Manual testing against the agreed scope. No automated scanner output dressed up as a report.</p></div>
+      <div class="step"><p class="n">Day 3-5</p><h3>Report and fix</h3><p>Private written report, proof of concept per finding, then I verify your fixes.</p></div>
+      <div class="step"><p class="n">Launch</p><h3>Standby</h3><p>On call while the sale opens, watching the same flows I tested.</p></div>
+    </div>
+    <p style="margin-top:28px">Findings stay private. Nothing is published without your written permission.</p>
+  </section>
 
-<table>
-  <tr>
-    <th>Package</th>
-    <th>Price</th>
-    <th>Includes</th>
-  </tr>
-  <tr>
-    <td><b>Baseline review</b><br />Single contract or site</td>
-    <td>$1,500</td>
-    <td>
-      Manual review of the mint contract<br />
-      Site and mint-flow probing with authorization checks<br />
-      CI security pipeline installed in your repo<br />
-      Written report, severity per finding<br />
-      Fixes verified, one re-test
-    </td>
-  </tr>
-  <tr>
-    <td><b>Prelaunch engagement</b><br />Contract, site, and mint flow</td>
-    <td>$4,000<br /><span class="small">or 1.6% of the raise</span></td>
-    <td>
-      Everything in Baseline<br />
-      Adversarial mint testing: allowlist, price, supply, refunds<br />
-      On-chain configuration: owner powers, keys, upgrade paths<br />
-      Signature and replay analysis<br />
-      Re-test the day before launch<br />
-      Launch-day standby
-    </td>
-  </tr>
-  <tr>
-    <td><b>Full coverage</b><br />Through and beyond launch</td>
-    <td>$9,000</td>
-    <td>
-      Everything in Prelaunch<br />
-      Treasury and key-custody review<br />
-      Withdrawal and royalty paths tested<br />
-      30 days of monitoring and alerting<br />
-      Incident-response playbook
-    </td>
-  </tr>
-</table>
+  <section id="contact" class="reveal">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Contact</h2></div>
+    <p class="contact-big">Launching soon?<br><a href="mailto:annaumixyz@gmail.com">annaumixyz@gmail.com</a></p>
+    <p style="margin-top:20px">
+      GitHub: <a href="https://github.com/annaumixyz">github.com/annaumixyz</a><br>
+      Telegram: <a href="https://t.me/annaumixyz">t.me/annaumixyz</a><br>
+      X: <a href="https://twitter.com/annaumixyz">twitter.com/annaumixyz</a>
+    </p>
+  </section>
 
-<h3>How it runs</h3>
-<ul>
-  <li><b>Day 0:</b> Scope agreed in writing. You send contract addresses, the repository, and the launch date.</li>
-  <li><b>Day 1-3:</b> Attack. Manual review with adversarial intent, working to a threat model.</li>
-  <li><b>Day 3-5:</b> Report and fix. Findings with severity and reproduction; fixes verified by re-test.</li>
-  <li><b>Launch:</b> Standby on launch day, then the CI pipeline keeps scanning every pull request.</li>
-</ul>
-<p>NDA signed before scope is shared. If a codebase is clean, I say so.</p>
+  <footer>
+    <span>annaumixyz</span>
+    <span>Web3 builder — bug bounty hunter</span>
+    <span id="year"></span>
+  </footer>
+</main>
 
-<h2 id="contact">Contact</h2>
-<p>Email: <a href="mailto:annaumixyz@gmail.com">annaumixyz@gmail.com</a><br />
-GitHub: <a href="https://github.com/annaumixyz">github.com/annaumixyz</a><br />
-Telegram: <a href="https://t.me/annaumixyz">t.me/annaumixyz</a><br />
-X: <a href="https://twitter.com/annaumixyz">twitter.com/annaumixyz</a></p>
-<p>Send the contract address and the launch date. You will get a straight answer about scope, timeline, and price within a day.</p>
-
-<hr />
-<p class="small">annaumixyz. Independent security research and prelaunch review. Findings are reported privately to the owner.</p>
-
-</div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
 </body>
 </html>
