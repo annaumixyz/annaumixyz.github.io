@@ -60,6 +60,17 @@
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media(max-width:640px){
+    table,thead,tbody,tr,td{display:block;width:100%}
+    table{border:none;background:transparent}
+    tr:first-child{display:none}
+    tr{border:2px solid var(--line);background:#fff;margin-bottom:16px;padding:6px 0}
+    td{border:none;padding:8px 18px}
+    td.price{font-size:26px;padding-top:2px}
+    .steps{gap:18px}
+    section{padding:44px 0}
+  }
 </style>
 </head>
 <body>
